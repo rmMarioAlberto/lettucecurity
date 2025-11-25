@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+
+/* Tailwind v4: import as documented */
+@import "tailwindcss";
+
+/* Importar componentes centralizados (pueden usar @layer dentro si es necesario) */
+@import "./components.css";
+
+/*
+  Colocamos los estilos globales dentro de la capa `base` de Tailwind.
+  De esta forma las utilidades (`.p-4`, `.mt-2`, etc.) y las clases
+  generadas por Tailwind (capa `utilities`) tendrán prioridad sobre
+  estas reglas base y no se verán sobrescritas por el reset global.
+*/
+@layer base {
+  /* CSS Reset y estilos base mínimos */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #1A1A1A;
+    background-color: #F5F5F5;
+    line-height: 1.6;
+  }
+
+  /* Contenedor Tailwind estándar */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+  }
+}
